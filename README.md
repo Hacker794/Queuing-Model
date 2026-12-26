@@ -1,37 +1,37 @@
-# Python Toolkit & Queueing Theory
+# Queueing at supermarket tills
 
-This project was completed as part of the Knull Work Experience Programme. It explores Python fundamentals by building a collection of small utility programs before applying mathematics and simulation to model customer waiting times using queueing theory.
+How much time does a second till save as a shop gets busier? [The Python simulation](queuingmodel.py) compares a single queue feeding one till (M/M/1) or two tills (M/M/2). Both models measure **time from arrival to completion**, including service.
 
-## What I Built
+## What changes with a second till?
 
-- Tip splitter
-- Unit converter
-- Basket total calculator
-- Password strength checker
-- Number guessing game
-- M/M/1 queue model
-- M/M/2 queue model
-- Queue simulations comparing theory with real-world random arrivals
+Each till serves an average of two customers per minute. At 1.9 arrivals per minute, a single till is busy 95% of the time. The expected time in the system reaches **10 minutes**, compared with **about 39 seconds** for two tills.
 
-## What I Learned
+| Arrivals per minute | One till | Two tills |
+| ---: | ---: | ---: |
+| 1.0 | 1.00 min | 0.53 min |
+| 1.4 | 1.67 min | 0.57 min |
+| 1.6 | 2.50 min | 0.60 min |
+| 1.8 | 5.00 min | 0.63 min |
+| 1.9 | 10.00 min | 0.65 min |
 
-- Writing clean, reusable Python functions
-- Breaking complex problems into smaller algorithms
-- Using simulations to validate mathematical models
-- Applying queueing theory to analyse waiting times
-- Understanding how system capacity affects performance
+These are theoretical means, not recorded simulation results. The second till also doubles total service capacity, so the comparison does not isolate the effect of queue design alone.
 
-## Key Insight
+## Run the comparison
 
-As the arrival rate approaches the service capacity, waiting times increase dramatically. Comparing the theoretical models with simulations demonstrates how adding a second server (M/M/2) significantly reduces average waiting time and delays the point where queues become unstable.
+```bash
+python3 queuingmodel.py
+```
 
-## Technologies
+Only the Python standard library is required. The first output block is for one till and the second is for two. The columns are arrival rate, theoretical mean time and simulated mean time, with both times in minutes. Each scenario simulates one million customers. Results vary because the script does not set a random seed.
 
-- Python
-- Git
-- GitHub
-- Visual Studio Code
+## How the model works
 
-## Author
+Interarrival times and service times are independent exponential draws. Each customer starts service at the first available till, or immediately if a till is free. The simulation averages the difference between departure and arrival times.
+
+For a single till with arrival rate $\lambda$ and service rate $\mu$, the expected time is $1/(\mu-\lambda)$ when $\lambda < \mu$. To obtain the expected time **waiting before service**, subtract the mean service time of 0.5 minutes from either column.
+
+## Background
+
+This project was completed as part of the Knull Work Experience Programme. The [Python toolkit](Python-Toolkit.py) contains the separate introductory exercises.
 
 Dominic Ofili
